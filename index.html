@@ -628,8 +628,12 @@ audio{width:100%;margin-top:10px;border-radius:10px}
   };
 
   let activeAudio = null;
+  let activeLine = null;
+  let playToken = 0;
 
   function stopAllPlayback(){
+    playToken++;
+    if(activeLine){ activeLine.classList.remove('speaking'); activeLine = null; }
     if(activeAudio){
       try{ activeAudio.pause(); activeAudio.currentTime = 0; }catch(e){}
       activeAudio = null;
@@ -641,18 +645,22 @@ audio{width:100%;margin-top:10px;border-radius:10px}
 
   function playPartnerClip(key, fallbackText, lineEl, onDone){
     stopAllPlayback();
+    const my = playToken;
+    activeLine = lineEl || null;
     if(lineEl) lineEl.classList.add('speaking');
     const finish = () => {
+      if(my !== playToken) return;
       if(lineEl) lineEl.classList.remove('speaking');
       if(onDone) onDone();
     };
+    const fallback = () => { if(my === playToken) speakFallback(fallbackText, finish); };
     const uri = EMBEDDED_VOICE[key];
     if(uri && uri.startsWith('data:audio/')){
       const a = new Audio(uri);
       activeAudio = a;
       a.onended = finish;
-      a.onerror = () => speakFallback(fallbackText, finish);
-      a.play().catch(() => speakFallback(fallbackText, finish));
+      a.onerror = fallback;
+      a.play().catch(fallback);
     } else {
       speakFallback(fallbackText, finish);
     }

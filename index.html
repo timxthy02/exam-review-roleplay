@@ -78,8 +78,8 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 .q-pill{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--ink)}
 .mode-toggle{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;border:1px solid var(--line)}
 .mode-btn{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:8px;cursor:pointer;color:var(--muted);transition:.12s}
-.mode-btn.on-cert{background:var(--t-red);color:#fff}
-.mode-btn.on-uncert{background:var(--t-blue);color:#fff}
+.mode-btn.on-cert{background:var(--ink);color:#fff}
+.mode-btn.on-uncert{background:var(--ink);color:#fff}
 
 .script{display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.65}
 .turn{display:flex;gap:8px;align-items:baseline}
@@ -87,15 +87,12 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 .who.you{color:var(--ex)}
 .say{flex:1;min-width:0}
 
-.blank{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:600;line-height:1.3;
+.blank{background:#fff;border-color:var(--dash);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:600;line-height:1.3;
   padding:4px 10px;margin:2px 1px;border-radius:10px;border:2px solid;cursor:pointer;text-align:left;vertical-align:baseline;
   max-width:100%;transition:transform .1s, border-color .15s, background .15s}
 .blank:active{transform:scale(.98)}
 .blank .chev{font-size:11px;opacity:.65;flex:0 0 auto}
 .blank.empty{font-weight:500;font-style:italic;opacity:.92}
-.blank.b-red{background:var(--s-red);border-color:var(--b-red);color:var(--k-red)}
-.blank.b-blue{background:var(--s-blue);border-color:var(--b-blue);color:var(--k-blue)}
-.blank.b-orange{background:var(--s-orange);border-color:var(--b-orange);color:var(--k-orange)}
 
 .react-tag{display:inline-block;padding:2px 9px;border-radius:8px;font-weight:700;font-size:14.5px}
 .react-tag.right{background:var(--ok-bg);color:var(--ok);border:1px solid #86efac}
@@ -112,6 +109,7 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 .verdict{text-align:center;font-weight:700;font-size:14px;margin-top:12px;display:none}
 .verdict.show{display:block}
 .verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--red)}
 .btns{display:grid;grid-template-columns:1fr 1.8fr;gap:10px;margin-top:14px}
 
 /* Picker modal */
@@ -273,12 +271,6 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       <div id="scriptList"></div>
 
       <div class="verdict" id="verdict"></div>
-
-      <div class="key">
-        <span><i class="sw c-red"></i>certainty</span>
-        <span><i class="sw c-blue"></i>uncertainty</span>
-        <span><i class="sw c-orange"></i>answer</span>
-      </div>
     </div>
 
     <div class="btns">
@@ -329,6 +321,15 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       "I'm not positive, but I think"
     ]
   };
+
+  const ALL_EXPR = [
+    "I'm not certain, but I think",
+    "I'm sure.",
+    "I'm not positive, but I think",
+    "I'm positive.",
+    "I'm not sure, but I think",
+    "I'm certain."
+  ];
 
   const REACTIONS = {
     right: [
@@ -478,8 +479,16 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     return S.items.filter(it => it.expr && it.optIdx !== null).length;
   }
 
+  function exprMatches(it){
+    return Boolean(it.expr) && EXPRESSIONS[it.mode].includes(it.expr);
+  }
+
+  function hasMismatch(){
+    return completedCount() === QUESTIONS.length && !S.items.every(exprMatches);
+  }
+
   function isScriptReady(){
-    return completedCount() === QUESTIONS.length;
+    return completedCount() === QUESTIONS.length && S.items.every(exprMatches);
   }
 
   function updateTopStat(){
@@ -553,8 +562,8 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       if(isCert){
         const tA = document.createElement('div');
         tA.className = 'turn';
-        const ansText = opt ? capFirst(opt.clause) : 'Choose an answer';
-        tA.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank b-orange ${opt ? '' : 'empty'}" data-pick="opt">${ansText}<span class="chev">▾</span></button>.</span>`;
+        const ansText = opt ? capFirst(opt.clause) : 'choose response';
+        tA.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank ${opt ? '' : 'empty'}" data-pick="opt">${ansText}<span class="chev">▾</span></button>.</span>`;
         tA.querySelector('button').onclick = () => openPicker(i, 'opt');
         scr.appendChild(tA);
 
@@ -565,16 +574,16 @@ audio{width:100%;margin-top:10px;border-radius:10px}
 
         const tC = document.createElement('div');
         tC.className = 'turn';
-        const exprText = it.expr || 'Choose certainty';
-        tC.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank b-red ${it.expr ? '' : 'empty'}" data-pick="expr">${exprText}<span class="chev">▾</span></button></span>`;
+        const exprText = it.expr || 'choose response';
+        tC.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank ${it.expr ? '' : 'empty'}" data-pick="expr">${exprText}<span class="chev">▾</span></button></span>`;
         tC.querySelector('button').onclick = () => openPicker(i, 'expr');
         scr.appendChild(tC);
       } else {
         const tU = document.createElement('div');
         tU.className = 'turn';
-        const exprText = it.expr || 'Choose uncertainty';
-        const ansText = opt ? opt.clause : 'choose an answer';
-        tU.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank b-blue ${it.expr ? '' : 'empty'}" data-pick="expr">${exprText}<span class="chev">▾</span></button> <button type="button" class="blank b-orange ${opt ? '' : 'empty'}" data-pick="opt">${ansText}<span class="chev">▾</span></button>.</span>`;
+        const exprText = it.expr || 'choose response';
+        const ansText = opt ? opt.clause : 'choose response';
+        tU.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank ${it.expr ? '' : 'empty'}" data-pick="expr">${exprText}<span class="chev">▾</span></button> <button type="button" class="blank ${opt ? '' : 'empty'}" data-pick="opt">${ansText}<span class="chev">▾</span></button>.</span>`;
         tU.querySelector('[data-pick="expr"]').onclick = () => openPicker(i, 'expr');
         tU.querySelector('[data-pick="opt"]').onclick = () => openPicker(i, 'opt');
         scr.appendChild(tU);
@@ -597,7 +606,10 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     $('bToRoleplay').disabled = !ready;
     $('tabRoleplay').disabled = !ready;
     const v = $('verdict');
-    if(ready){
+    if(hasMismatch()){
+      v.textContent = 'Double check your responses.';
+      v.className = 'verdict show no';
+    } else if(ready){
       v.textContent = '✓ Script ready! Tap "Start Role-Play" to practice and record.';
       v.className = 'verdict show ok';
     } else {
@@ -612,15 +624,8 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     const card = $('pickCard');
     card.innerHTML = '';
 
-    const title = document.createElement('div');
-    title.className = 'pick-title';
-    title.textContent = kind === 'expr'
-      ? (it.mode === 'certain' ? 'Expressing certainty' : 'Expressing uncertainty')
-      : `Question ${qIdx + 1} — Choose an answer`;
-    card.appendChild(title);
-
     if(kind === 'expr'){
-      EXPRESSIONS[it.mode].forEach(txt => {
+      ALL_EXPR.forEach(txt => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'pick-opt' + (it.expr === txt ? ' cur' : '');

@@ -95,8 +95,7 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 .blank.empty{font-weight:500;font-style:italic;opacity:.92}
 
 .react-tag{display:inline-block;padding:2px 9px;border-radius:8px;font-weight:700;font-size:14.5px}
-.react-tag.right{background:var(--ok-bg);color:var(--ok);border:1px solid #86efac}
-.react-tag.wrong{background:var(--red-bg);color:var(--red);border:1px solid #fbc4c4}
+.react-tag.right,.react-tag.wrong{background:var(--chip);color:var(--ink);border:1px solid var(--soft)}
 .react-tag.wait{background:var(--chip);color:var(--faint);font-style:italic;font-weight:500}
 
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
@@ -862,7 +861,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       const lReact = document.createElement('div');
       lReact.className = 'rp-line';
       lReact.innerHTML = `
-        <div class="rp-who"><span>Friend</span><span>${opt.correct ? 'Right ✓' : 'Wrong'}</span></div>
+        <div class="rp-who"><span>Friend</span></div>
         <div class="rp-text">${it.reactText}</div>
         <div class="rp-controls">
           <button type="button" class="act-btn play" ${done ? '' : 'disabled'}>▶ Play Friend</button>

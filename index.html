@@ -78,8 +78,8 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 .q-pill{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--ink)}
 .mode-toggle{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;border:1px solid var(--line)}
 .mode-btn{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:8px;cursor:pointer;color:var(--muted);transition:.12s}
-.mode-btn.on-cert{background:var(--ink);color:#fff}
-.mode-btn.on-uncert{background:var(--ink);color:#fff}
+.mode-btn.on-cert{background:var(--t-red);color:#fff}
+.mode-btn.on-uncert{background:var(--t-blue);color:#fff}
 
 .script{display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.65}
 .turn{display:flex;gap:8px;align-items:baseline}
@@ -189,7 +189,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     <label for="spNick">Nickname</label>
     <input id="spNick" maxlength="20" placeholder="e.g. Mint" required>
     <label for="spClass">Class number</label>
-    <input id="spClass" maxlength="10" inputmode="numeric" placeholder="e.g. 205" required>
+    <input id="spClass" maxlength="10" inputmode="numeric" placeholder="e.g. 12" required>
     <div class="sp-err" id="spErr"></div>
     <button type="submit">Start →</button>
   </form>
@@ -208,7 +208,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     st={nick:n,cls:c};try{sessionStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
     document.getElementById('startPage').style.display='none';
   });
-  // e.g. Mint_205_exam-review-roleplay.wav
+  // e.g. Mint_12_exam-review-roleplay.wav
   window.studentFile=function(base){return (st.nick||'student')+'_'+(st.cls||'class')+'_'+base;};
 })();
 </script>

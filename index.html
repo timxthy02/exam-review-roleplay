@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Exam Review — Certainty &amp; Uncertainty Role-Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f4ef; --card:#fff; --ink:#1f2328; --muted:#6b7280; --faint:#a19b8d;
@@ -179,6 +179,32 @@ audio{width:100%;margin-top:10px;border-radius:10px}
 #startPage input:focus{outline:none;border-color:var(--ex)}
 #startPage .sp-err{color:var(--red);font-size:13px;min-height:18px;margin-top:10px}
 #startPage button{margin-top:6px;width:100%;font:inherit;font-weight:700;font-size:16px;padding:13px;border:0;border-radius:12px;background:var(--ex);color:#fff;cursor:pointer}
+
+/* Hint line & tap/long-press Thai translation */
+.hint-line{font-size:12px;font-weight:500;color:var(--faint);text-align:center;margin:-6px 0 12px}
+.tr-item{border:1.5px solid transparent;border-radius:12px;padding:4px 7px;margin:-4px -7px;transition:border-color .35s ease, background .35s ease;cursor:pointer}
+.tr-item.tr-selected{border-color:#d1d5db;background:rgba(243,244,246,.7)}
+.part-hdr.tr-item{display:inline-flex;padding:4px 6px;margin:12px 0 6px -6px}
+.part-hdr.tr-item:first-child{margin-top:0}
+.ref-tag.tr-item{padding:4px 10px;margin:0 0 10px 0;border-width:2px}
+.ref-tag.tr-item.tr-selected{border-color:#d1d5db}
+
+@keyframes lpFade{from{opacity:0}to{opacity:1}}
+@keyframes lpLift{from{transform:scale(1);box-shadow:0 2px 10px rgba(0,0,0,.08)}to{transform:scale(1.02);box-shadow:0 18px 44px rgba(0,0,0,.22)}}
+@keyframes lpBub{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.lp-back{position:fixed;inset:0;z-index:90;background:rgba(31,35,40,.24);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:lpFade .16s ease-out}
+.lp-tile{position:fixed;z-index:92;background:#fff;border-radius:14px;padding:10px 12px;
+  box-shadow:0 18px 44px rgba(0,0,0,.22);border:1.5px solid #e5e7eb;pointer-events:none;
+  animation:lpLift .18s ease-out forwards}
+.lp-tile .blank{pointer-events:none}
+.lp-bubble{position:fixed;z-index:93;background:#111827;color:#fff;font-size:14px;font-weight:500;
+  line-height:1.5;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.32);
+  max-width:min(340px, calc(100vw - 28px));pointer-events:none;animation:lpBub .18s ease-out}
+.lp-bubble::after{content:'';position:absolute;left:22px;width:10px;height:10px;background:#111827;transform:rotate(45deg)}
+.lp-bubble.above::after{bottom:-5px}
+.lp-bubble.below::after{top:-5px}
+
 </style>
 </head>
 <body>
@@ -231,9 +257,10 @@ audio{width:100%;margin-top:10px;border-radius:10px}
   <div id="viewRef" class="hidden">
     <div class="card">
       <div class="prompt" style="margin-bottom:14px">Unit 9B · Expressing Certainty and Uncertainty</div>
+      <div class="hint-line" style="margin:-8px 0 12px">กดค้างที่หัวข้อเพื่อดูคำแปลภาษาไทย</div>
 
       <div class="ref-sec r-red">
-        <div class="ref-tag">Expressing certainty</div>
+        <div class="ref-tag tr-item" data-th="การแสดงความมั่นใจ">Expressing certainty</div>
         <div class="ref-grid cols-3">
           <div class="ref-chip">I'm positive.</div>
           <div class="ref-chip">I'm certain.</div>
@@ -242,7 +269,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       </div>
 
       <div class="ref-sec r-blue">
-        <div class="ref-tag">Expressing uncertainty</div>
+        <div class="ref-tag tr-item" data-th="การแสดงความไม่มั่นใจ">Expressing uncertainty</div>
         <div class="ref-grid cols-3">
           <div class="ref-chip">I'm not sure, but I think...</div>
           <div class="ref-chip">I'm not certain, but I think...</div>
@@ -251,7 +278,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       </div>
 
       <div class="ref-sec r-green">
-        <div class="ref-tag">Friend's responses</div>
+        <div class="ref-tag tr-item" data-th="คำตอบรับของเพื่อน">Friend's responses</div>
         <div class="ref-grid cols-2">
           <div class="ref-chip">Right: You got it. / Bingo. / Spot on. / Way to go.</div>
           <div class="ref-chip">Wrong: Not quite. / You might want to read again. / Try looking it up.</div>
@@ -267,7 +294,8 @@ audio{width:100%;margin-top:10px;border-radius:10px}
   <!-- STEP 1: SCRIPT BUILDER -->
   <div id="viewScript">
     <div class="card">
-      <div class="prompt">Your friend is helping you review for your exam. Choose <strong>Certain</strong> or <strong>Uncertain</strong> and complete each answer.</div>
+      <div class="prompt tr-item" data-th="เพื่อนกำลังช่วยคุณทบทวนก่อนสอบ เลือก มั่นใจ (Certain) หรือ ไม่มั่นใจ (Uncertain) แล้วเติมคำตอบแต่ละข้อให้สมบูรณ์">Your friend is helping you review for your exam. Choose <strong>Certain</strong> or <strong>Uncertain</strong> and complete each answer.</div>
+      <div class="hint-line">กดค้างที่ประโยคเพื่อดูคำแปลภาษาไทย</div>
       <div id="scriptList"></div>
 
       <div class="verdict" id="verdict"></div>
@@ -300,6 +328,9 @@ audio{width:100%;margin-top:10px;border-radius:10px}
   </div>
 </div>
 
+
+<!-- Long-press floating cutout + Thai translation bubble -->
+<div class="lp-back hidden" id="lpBack" role="dialog" aria-modal="true" aria-label="คำแปลภาษาไทย"></div>
 <div class="pick-back hidden" id="pickBack" role="dialog" aria-modal="true">
   <div class="pick-card" id="pickCard"></div>
 </div>
@@ -349,6 +380,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     {
       id: 'q1',
       display: 'Which scientist formulated the famous equation E = mc²?',
+      th: 'นักวิทยาศาสตร์คนใดคิดค้นสมการชื่อดัง E = mc²?',
       tts: 'Which scientist formulated the famous equation E equals m c squared?',
       options: [
         { label: 'Albert Einstein', clause: 'it was Albert Einstein', correct: true },
@@ -360,6 +392,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     {
       id: 'q2',
       display: 'What is the tallest building in the world?',
+      th: 'ตึกที่สูงที่สุดในโลกคือตึกอะไร?',
       tts: 'What is the tallest building in the world?',
       options: [
         { label: 'Burj Khalifa', clause: "it's the Burj Khalifa", correct: true },
@@ -371,6 +404,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     {
       id: 'q3',
       display: 'What is the population of Thailand in 2026?',
+      th: 'ประเทศไทยมีประชากรประมาณกี่คนในปี 2026?',
       tts: 'What is the population of Thailand in 2026?',
       options: [
         { label: 'about 71.5 million', clause: "it's about 71.5 million", correct: true },
@@ -382,6 +416,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     {
       id: 'q4',
       display: 'Who is the current president of France?',
+      th: 'ใครคือประธานาธิบดีคนปัจจุบันของฝรั่งเศส?',
       tts: 'Who is the current president of France?',
       options: [
         { label: 'Emmanuel Macron', clause: "it's Emmanuel Macron", correct: true },
@@ -393,6 +428,7 @@ audio{width:100%;margin-top:10px;border-radius:10px}
     {
       id: 'q5',
       display: 'What do you call the equation a² + b² = c²?',
+      th: 'สมการ a² + b² = c² เรียกว่าอะไร?',
       tts: 'What do you call the equation a squared plus b squared equals c squared?',
       options: [
         { label: 'the Pythagorean theorem', clause: "it's the Pythagorean theorem", correct: true },
@@ -555,32 +591,37 @@ audio{width:100%;margin-top:10px;border-radius:10px}
       scr.className = 'script';
 
       const tQ = document.createElement('div');
-      tQ.className = 'turn';
+      tQ.className = 'turn tr-item';
+      tQ.dataset.th = q.th;
       tQ.innerHTML = `<span class="who">Friend</span><span class="say">${q.display}</span>`;
       scr.appendChild(tQ);
 
       if(isCert){
         const tA = document.createElement('div');
-        tA.className = 'turn';
+        tA.className = 'turn tr-item';
+        tA.dataset.th = 'คำตอบคือ ___';
         const ansText = opt ? capFirst(opt.clause) : 'choose response';
         tA.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank ${opt ? '' : 'empty'}" data-pick="opt">${ansText}<span class="chev">▾</span></button>.</span>`;
         tA.querySelector('button').onclick = () => openPicker(i, 'opt');
         scr.appendChild(tA);
 
         const tS = document.createElement('div');
-        tS.className = 'turn';
+        tS.className = 'turn tr-item';
+        tS.dataset.th = 'แน่ใจเหรอ?';
         tS.innerHTML = `<span class="who">Friend</span><span class="say">Are you sure?</span>`;
         scr.appendChild(tS);
 
         const tC = document.createElement('div');
-        tC.className = 'turn';
+        tC.className = 'turn tr-item';
+        tC.dataset.th = 'ฉันมั่นใจมาก (เลือกประโยคแสดงความมั่นใจ)';
         const exprText = it.expr || 'choose response';
         tC.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank ${it.expr ? '' : 'empty'}" data-pick="expr">${exprText}<span class="chev">▾</span></button></span>`;
         tC.querySelector('button').onclick = () => openPicker(i, 'expr');
         scr.appendChild(tC);
       } else {
         const tU = document.createElement('div');
-        tU.className = 'turn';
+        tU.className = 'turn tr-item';
+        tU.dataset.th = 'ฉันไม่แน่ใจ แต่ฉันคิดว่า ___';
         const exprText = it.expr || 'choose response';
         const ansText = opt ? opt.clause : 'choose response';
         tU.innerHTML = `<span class="who you">You</span><span class="say"><button type="button" class="blank ${it.expr ? '' : 'empty'}" data-pick="expr">${exprText}<span class="chev">▾</span></button> <button type="button" class="blank ${opt ? '' : 'empty'}" data-pick="opt">${ansText}<span class="chev">▾</span></button>.</span>`;
@@ -1143,5 +1184,136 @@ audio{width:100%;margin-top:10px;border-radius:10px}
   renderScript();
 })();
 </script>
+
+<script>
+(function(){
+  const lpBack = document.getElementById('lpBack');
+  if(!lpBack) return;
+
+  function closeLongPress(){
+    lpBack.classList.add('hidden');
+    lpBack.innerHTML = '';
+    document.querySelectorAll('.tr-item.tr-selected').forEach(x => x.classList.remove('tr-selected'));
+  }
+
+  lpBack.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    closeLongPress();
+  });
+
+  function showLongPress(el){
+    const th = el.dataset.th;
+    if(!th) return;
+    const rect = el.getBoundingClientRect();
+    lpBack.innerHTML = '';
+
+    const tile = document.createElement('div');
+    tile.className = 'lp-tile';
+    const clone = el.cloneNode(true);
+    clone.classList.remove('tr-selected');
+    clone.style.margin = '0';
+    clone.style.border = '0';
+    if(clone.classList.contains('ref-tag')){
+      clone.style.background = getComputedStyle(el).backgroundColor;
+      clone.style.color = getComputedStyle(el).color;
+      clone.style.padding = '4px 10px';
+    } else {
+      clone.style.padding = '0';
+      clone.style.background = 'transparent';
+    }
+    tile.appendChild(clone);
+
+    const padX = 12, padY = 10;
+    const left = Math.max(10, Math.min(rect.left - padX, window.innerWidth - rect.width - padX * 2 - 10));
+    const top = Math.max(14, rect.top - padY);
+    tile.style.left = left + 'px';
+    tile.style.top = top + 'px';
+    tile.style.width = Math.min(rect.width + padX * 2, window.innerWidth - 20) + 'px';
+    lpBack.appendChild(tile);
+
+    const bub = document.createElement('div');
+    bub.className = 'lp-bubble';
+    bub.textContent = th;
+    lpBack.appendChild(bub);
+    lpBack.classList.remove('hidden');
+
+    const tileRect = tile.getBoundingClientRect();
+    const bubRect = bub.getBoundingClientRect();
+    const bubLeft = Math.max(14, Math.min(tileRect.left, window.innerWidth - bubRect.width - 14));
+    bub.style.left = bubLeft + 'px';
+
+    if(tileRect.top - bubRect.height - 12 >= 10){
+      bub.classList.add('above');
+      bub.style.top = (tileRect.top - bubRect.height - 12) + 'px';
+    } else {
+      bub.classList.add('below');
+      bub.style.top = (tileRect.bottom + 12) + 'px';
+    }
+  }
+
+  let fadeTimer = null;
+  let activeTimer = null;
+  let activeEl = null;
+  let startX = 0, startY = 0;
+  let fired = false;
+
+  function clearFade(){
+    if(fadeTimer){ clearTimeout(fadeTimer); fadeTimer = null; }
+  }
+  function clearTimer(){
+    if(activeTimer){ clearTimeout(activeTimer); activeTimer = null; }
+  }
+
+  document.addEventListener('pointerdown', e => {
+    if(e.target.closest('.blank, input, button')) return;
+    const el = e.target.closest('.tr-item[data-th]');
+    if(!el) return;
+    activeEl = el;
+    fired = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    clearTimer();
+    activeTimer = setTimeout(() => {
+      fired = true;
+      clearFade();
+      document.querySelectorAll('.tr-item.tr-selected').forEach(x => x.classList.remove('tr-selected'));
+      el.classList.add('tr-selected');
+      showLongPress(el);
+    }, 420);
+  });
+
+  document.addEventListener('pointermove', e => {
+    if(!activeTimer) return;
+    if(Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10){
+      clearTimer();
+      activeEl = null;
+    }
+  });
+
+  document.addEventListener('pointerup', e => {
+    if(!activeEl) return;
+    const el = activeEl;
+    activeEl = null;
+    clearTimer();
+    if(!fired){
+      clearFade();
+      document.querySelectorAll('.tr-item.tr-selected').forEach(x => x.classList.remove('tr-selected'));
+      el.classList.add('tr-selected');
+      fadeTimer = setTimeout(() => {
+        el.classList.remove('tr-selected');
+        fadeTimer = null;
+      }, 1000);
+    }
+  });
+
+  document.addEventListener('pointercancel', () => { clearTimer(); activeEl = null; });
+  document.addEventListener('contextmenu', e => {
+    if(e.target.closest('.tr-item[data-th]') && !e.target.closest('.blank, input, button')){
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

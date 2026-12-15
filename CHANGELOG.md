@@ -1,5 +1,9 @@
 # Changelog — Exam Review Role-play
 
+## 2026-12-15
+- Start page: "Class number" is now **Student number**, and a new **Class** row has two dropdowns: Grade (M.1–M.6) and Room (1–17). All fields are required.
+- Downloaded file names now include the class, e.g. `Mint_No12_M4-12_<activity>.wav`.
+
 ## 2026-12-14
 - Long-press any line (section headings, instructions, questions and answers) to see its Thai translation, including Thai versions of the 5 exam questions. Hint lines explain this in Thai. (Changes made in Gemini.)
 

@@ -1,8 +1,5 @@
 # Changelog — Exam Review Role-play
 
-## 2026-12-19
-- CLAUDE.md: after work is merged into main, Claude asks whether to update git-plans-widget (a310cb2).
-
 ## 2026-12-15
 - Start page: "Class number" is now **Student number**, and a new **Class** row has two dropdowns: Grade (M.1–M.6) and Room (1–17). All fields are required.
 - Downloaded file names now include the class, e.g. `Mint_No12_M4-12_<activity>.wav`.
